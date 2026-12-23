@@ -18,6 +18,8 @@ jobs:
   build:
     name: Build and Test Importer
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       flags: ""
     steps:
@@ -44,7 +46,7 @@ jobs:
           version: latest
           args: release --clean ${{ env.flags }}
         env:
-          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload Artifact
         if: github.event_name != 'pull_request'
