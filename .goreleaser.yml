@@ -18,12 +18,3 @@ builds:
     goarm:
       - "6"
       - "7"
-
-brews:
-  - name: importer
-    repository:
-      owner: upsidr
-      name: homebrew-tap
-    directory: Formula
-    homepage: https://github.com/upsidr/importer
-    description: Import any lines, from anywhere
